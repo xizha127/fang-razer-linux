@@ -102,11 +102,12 @@ envelope, but back off if you're uncomfortable.
 
 ## 6b. GPU mode & refresh rate
 
-- **GPU mode** (GPU & Display screen) needs `prime-select` (comes with
-  Ubuntu's NVIDIA driver) or `envycontrol`. Switch Hybrid → Integrated, check
-  `prime-select query` reflects it, reboot, confirm `nvidia-smi` fails (dGPU
-  off) and battery drain drops. Switch back to Hybrid the same way. The UI
-  shows an amber "staged" banner until the reboot.
+- **GPU mode** (GPU & Display screen) needs `prime-select` on Ubuntu or
+  `envycontrol` on Arch/CachyOS. (`prime-run` only offloads one application; it
+  does not switch the system GPU mode.) Switch Hybrid → Integrated, check
+  `prime-select query` or `envycontrol --query` reflects it, reboot, confirm
+  `nvidia-smi` fails (dGPU off) and battery drain drops. Switch back to Hybrid
+  the same way. The UI shows an amber "staged" banner until the reboot.
 - **Refresh rate** applies instantly to the active display. Switch 240 → 60 Hz
   and back; cursor motion makes the change obvious. Works on GNOME (Wayland or
   Xorg, via the Mutter DisplayConfig API), KDE (`kscreen-doctor`) and bare X11

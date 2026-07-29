@@ -417,7 +417,9 @@ pub const MODELS: &[LaptopModel] = &[
         fan_rpm_max: 5000,
         has_cpu_boost_oc: true,
         has_bho: true,
-        has_logo: true,
+        // This firmware rejects the lid-logo command and would otherwise abort
+        // every full state apply, including unrelated fan/performance changes.
+        has_logo: false,
     },
     LaptopModel {
         pid: 0x02B8,

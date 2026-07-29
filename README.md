@@ -147,7 +147,7 @@ Log out and back in once after adding the group. To remove Fang, run
 </details>
 
 <details>
-<summary><strong>Build from source on Ubuntu or Debian</strong></summary>
+<summary><strong>Build from source on Ubuntu, Debian, Arch, or CachyOS</strong></summary>
 
 ```bash
 git clone https://github.com/bladeandsoulx/fang-razer-linux
