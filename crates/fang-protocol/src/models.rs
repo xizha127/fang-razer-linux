@@ -417,7 +417,9 @@ pub const MODELS: &[LaptopModel] = &[
         fan_rpm_max: 5000,
         has_cpu_boost_oc: true,
         has_bho: true,
-        has_logo: true,
+        // Blade 16 2024 firmware rejects logo state command 0x03/0x00.
+        // Skip unsupported logo writes so full state application can succeed.
+        has_logo: false,
     },
     LaptopModel {
         pid: 0x02B8,

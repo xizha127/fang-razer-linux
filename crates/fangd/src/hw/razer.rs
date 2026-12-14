@@ -378,6 +378,21 @@ mod tests {
     use fang_protocol::models;
     use fang_protocol::packet::{Report, Zone};
 
+    #[test]
+    fn blade_16_2024_skips_unsupported_lid_logo_commands() {
+        let model = models::by_pid(0x02b7).unwrap();
+        assert!(!model.has_logo);
+        let mut reports = Vec::new();
+        apply_state_once(&AppliedState::default(), model, &mut |report| {
+            reports.push(report);
+            Ok(())
+        })
+        .unwrap();
+        assert!(!reports
+            .iter()
+            .any(|report| { report.command_class == 0x03 && report.command_id == 0x00 }));
+    }
+
     // 0x02B8 = Blade 18 2024 (in the model table); 0x0084 / 0x0067 are Razer
     // mouse PIDs (not in the table); 0x9999 stands in for an unlisted laptop.
     #[test]
@@ -548,7 +563,7 @@ mod tests {
     }
 
     #[test]
-    fn blade_16_2024_static_frame_follows_brightness_and_precedes_logo_writes() {
+    fn blade_16_2024_static_frame_follows_brightness_without_logo_writes() {
         let model = models::MODELS
             .iter()
             .find(|model| model.pid == 0x02b7)
@@ -579,20 +594,7 @@ mod tests {
             assert_eq!(&report.args[4..7], &[255, 0, 0]);
         }
         assert_eq!(&reports[start + 6].args[..2], &[5, 0]);
-        assert_eq!(
-            (
-                reports[start + 7].command_class,
-                reports[start + 7].command_id
-            ),
-            (3, 2)
-        );
-        assert_eq!(
-            (
-                reports[start + 8].command_class,
-                reports[start + 8].command_id
-            ),
-            (3, 0)
-        );
+        assert_eq!(reports.len(), start + 7);
         assert!(!reports
             .iter()
             .any(|report| report.command_id == 0x0a && report.args[0] == 6));
